@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agrovista — Guiding Farmers Toward Success</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,500;0,700;0,900;1,300;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep: #1a3d2b;
+    --green-mid: #2d6a4f;
+    --green-bright: #52b788;
+    --green-light: #b7e4c7;
+    --green-pale: #d8f3dc;
+    --accent-yellow: #d4a017;
+    --accent-soft: #f0c060;
+    --earth: #8b6914;
+    --white: #fafdf7;
+    --off-white: #f2f8f0;
+    --text-dark: #0f2318;
+    --text-mid: #2d4a38;
+    --text-muted: #6b8f71;
+    --shadow-green: rgba(26, 61, 43, 0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 72px;
+    background: rgba(26, 61, 43, 0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(82,183,136,0.2);
+    transition: all .3s ease;
+  }
+  nav.scrolled {
+    height: 60px;
+    background: rgba(15, 35, 24, 0.98);
+    box-shadow: 0 4px 30px var(--shadow-green);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 38px; height: 38px;
+    background: linear-gradient(135deg, var(--green-bright), var(--accent-yellow));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .nav-logo-text {
+    font-family: 'Fraunces', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.3px;
+  }
+  .nav-logo-text span { color: var(--green-bright); }
+  .nav-links {
+    display: flex; align-items: center; gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(250,253,247,0.82);
+    text-decoration: none;
+    font-size: .9rem;
+    font-weight: 500;
+    letter-spacing: .3px;
+    transition: color .2s;
+    cursor: pointer;
+  }
+  .nav-links a:hover { color: var(--green-bright); }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--green-bright), #3a9d6b) !important;
+    color: var(--white) !important;
+    padding: .5rem 1.2rem;
+    border-radius: 8px;
+    font-weight: 600 !important;
+    transition: transform .2s, box-shadow .2s !important;
+  }
+  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(82,183,136,0.4) !important; }
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px;
+  }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: all .3s; }
+  .mobile-menu {
+    display: none; position: fixed; top: 72px; left: 0; right: 0; z-index: 999;
+    background: rgba(15,35,24,0.97); padding: 1.5rem 5vw;
+    flex-direction: column; gap: 1rem;
+    border-bottom: 1px solid rgba(82,183,136,0.2);
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    color: rgba(250,253,247,0.85); text-decoration: none;
+    font-size: 1rem; font-weight: 500; padding: .5rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07); cursor: pointer;
+  }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    background: var(--green-deep);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center;
+    padding: 120px 5vw 80px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 70% 50%, rgba(82,183,136,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(212,160,23,0.08) 0%, transparent 60%),
+      linear-gradient(160deg, #0f2318 0%, #1a3d2b 50%, #0d2a1e 100%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(82,183,136,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(82,183,136,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 1200px; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(82,183,136,0.12); border: 1px solid rgba(82,183,136,0.3);
+    color: var(--green-bright); padding: .4rem 1rem; border-radius: 50px;
+    font-size: .8rem; font-weight: 600; letter-spacing: .8px; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeUp .6s ease both;
+  }
+  .hero-badge::before { content: '🌿'; font-size: 14px; }
+  .hero-h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--white);
+    letter-spacing: -1px;
+    margin-bottom: 1.5rem;
+    animation: fadeUp .6s .1s ease both;
+  }
+  .hero-h1 em { font-style: italic; color: var(--green-bright); }
+  .hero-h1 .highlight {
+    position: relative; display: inline-block;
+  }
+  .hero-h1 .highlight::after {
+    content: '';
+    position: absolute; left: 0; bottom: 4px; right: 0; height: 3px;
+    background: var(--accent-yellow); border-radius: 2px;
+  }
+  .hero-desc {
+    color: rgba(250,253,247,0.7); font-size: 1.05rem; line-height: 1.7;
+    margin-bottom: 2rem;
+    animation: fadeUp .6s .2s ease both;
+    max-width: 480px;
+  }
+  .hero-actions {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp .6s .3s ease both;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--green-bright) 0%, #3a9d6b 100%);
+    color: var(--white); border: none; padding: .85rem 1.8rem;
+    border-radius: 10px; font-size: .95rem; font-weight: 600;
+    cursor: pointer; transition: all .25s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(82,183,136,0.45); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--white); border: 1.5px solid rgba(255,255,255,0.3);
+    padding: .85rem 1.8rem; border-radius: 10px; font-size: .95rem; font-weight: 600;
+    cursor: pointer; transition: all .25s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--green-bright); color: var(--green-bright); }
+  .hero-stats {
+    display: flex; gap: 2rem; margin-top: 2.5rem;
+    animation: fadeUp .6s .4s ease both;
+  }
+  .hero-stat { text-align: left; }
+  .hero-stat .num {
+    font-family: 'Fraunces', serif;
+    font-size: 2rem; font-weight: 900; color: var(--white);
+    line-height: 1;
+  }
+  .hero-stat .num span { color: var(--accent-yellow); }
+  .hero-stat .label { font-size: .78rem; color: rgba(250,253,247,0.55); margin-top: 4px; }
+  .hero-visual {
+    position: relative; animation: fadeUp .6s .2s ease both;
+  }
+  .hero-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(82,183,136,0.2);
+    border-radius: 20px; padding: 2rem; backdrop-filter: blur(10px);
+    position: relative; overflow: hidden;
+  }
+  .hero-card::before {
+    content: '';
+    position: absolute; top: -50%; right: -20%;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(82,183,136,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-img-placeholder {
+    width: 100%; aspect-ratio: 4/3; border-radius: 12px;
+    background: linear-gradient(135deg, #1a3d2b, #2d6a4f, #1a4a32);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem; position: relative; overflow: hidden;
+  }
+  .hero-img-placeholder::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg, rgba(82,183,136,0.05) 0px, rgba(82,183,136,0.05) 2px,
+      transparent 2px, transparent 20px
+    );
+  }
+  .float-badge {
+    position: absolute; background: var(--white); border-radius: 12px;
+    padding: .7rem 1rem; display: flex; align-items: center; gap: .5rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    font-size: .82rem; font-weight: 600; color: var(--text-dark);
+    animation: float 3s ease-in-out infinite;
+  }
+  .float-badge.b1 { bottom: -15px; left: 20px; }
+  .float-badge.b2 { top: -15px; right: 20px; animation-delay: 1.5s; }
+  .float-badge .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .dot-green { background: #22c55e; }
+  .dot-yellow { background: var(--accent-yellow); }
+  @keyframes float { 0%,100%{ transform:translateY(0);} 50%{transform:translateY(-8px);} }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px);} to{opacity:1;transform:translateY(0);} }
+
+  /* ── SECTIONS SHARED ── */
+  section { padding: 90px 5vw; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--green-mid); font-size: .78rem; font-weight: 700;
+    letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 1rem;
+  }
+  .section-label::before { content: ''; display: block; width: 24px; height: 2px; background: var(--green-bright); border-radius: 2px; }
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 700; line-height: 1.2; color: var(--text-dark);
+    letter-spacing: -0.5px;
+  }
+  .section-title span { color: var(--green-mid); }
+  .section-sub {
+    color: var(--text-muted); font-size: 1rem; line-height: 1.7;
+    max-width: 520px; margin-top: .75rem;
+  }
+  .center { text-align: center; }
+  .center .section-sub { margin: .75rem auto 0; }
+  .center .section-label { justify-content: center; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--off-white); }
+  .about-grid {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-img {
+    width: 100%; aspect-ratio: 1/1.1; border-radius: 20px;
+    background: linear-gradient(135deg, var(--green-pale), var(--green-light), #a8d8b3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 6rem; position: relative;
+  }
+  .about-accent {
+    position: absolute; bottom: -20px; right: -20px;
+    width: 180px; height: 180px; border-radius: 16px;
+    background: var(--green-deep); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: .3rem;
+    box-shadow: 0 20px 60px var(--shadow-green);
+  }
+  .about-accent .big-num {
+    font-family: 'Fraunces', serif; font-size: 2.8rem; font-weight: 900;
+    color: var(--green-bright); line-height: 1;
+  }
+  .about-accent .label { font-size: .75rem; color: rgba(255,255,255,0.65); text-align: center; line-height: 1.3; }
+  .about-text .mission-box {
+    background: var(--white); border-left: 4px solid var(--green-bright);
+    border-radius: 0 12px 12px 0; padding: 1.2rem 1.5rem; margin: 1.5rem 0;
+    font-style: italic; color: var(--text-mid); font-size: .95rem; line-height: 1.6;
+  }
+  .about-features { display: flex; flex-direction: column; gap: .8rem; margin-top: 1.5rem; }
+  .about-feature {
+    display: flex; align-items: center; gap: .8rem;
+    font-size: .93rem; color: var(--text-mid);
+  }
+  .about-feature .icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--green-pale); display: flex; align-items: center; justify-content: center;
+    font-size: 15px; flex-shrink: 0;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--white); }
+  .services-grid {
+    max-width: 1100px; margin: 3rem auto 0;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;
+  }
+  .service-card {
+    background: var(--off-white); border: 1px solid rgba(82,183,136,0.15);
+    border-radius: 18px; padding: 2rem;
+    transition: all .3s ease; cursor: pointer;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(82,183,136,0.08), transparent);
+    opacity: 0; transition: opacity .3s;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px var(--shadow-green); border-color: var(--green-bright); }
+  .service-card:hover::before { opacity: 1; }
+  .service-icon {
+    width: 56px; height: 56px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--green-deep), var(--green-mid));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; margin-bottom: 1.2rem;
+  }
+  .service-card h3 {
+    font-family: 'Fraunces', serif; font-size: 1.2rem; font-weight: 700;
+    color: var(--text-dark); margin-bottom: .6rem;
+  }
+  .service-card p { color: var(--text-muted); font-size: .9rem; line-height: 1.6; }
+  .service-tag {
+    display: inline-block; margin-top: 1rem; padding: .3rem .8rem;
+    background: var(--green-pale); color: var(--green-mid);
+    border-radius: 50px; font-size: .75rem; font-weight: 600;
+  }
+
+  /* ── WHY CHOOSE US ── */
+  #why { background: var(--green-deep); position: relative; overflow: hidden; }
+  #why::before {
+    content: '';
+    position: absolute; top: -100px; left: -100px; width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(82,183,136,0.1) 0%, transparent 70%);
+  }
+  #why .section-title { color: var(--white); }
+  #why .section-sub { color: rgba(250,253,247,0.6); }
+  #why .section-label { color: var(--green-bright); }
+  .why-grid {
+    max-width: 1100px; margin: 3rem auto 0;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem;
+    position: relative; z-index: 1;
+  }
+  .why-card {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(82,183,136,0.15);
+    border-radius: 16px; padding: 1.8rem; transition: all .3s;
+  }
+  .why-card:hover { background: rgba(82,183,136,0.1); border-color: rgba(82,183,136,0.4); }
+  .why-num {
+    font-family: 'Fraunces', serif; font-size: 2.5rem; font-weight: 900;
+    color: rgba(82,183,136,0.3); line-height: 1; margin-bottom: .8rem;
+  }
+  .why-card h3 { font-size: 1rem; font-weight: 600; color: var(--white); margin-bottom: .5rem; }
+  .why-card p { font-size: .88rem; color: rgba(250,253,247,0.6); line-height: 1.6; }
+
+  /* ── PROCESS ── */
+  #process { background: var(--off-white); }
+  .process-steps {
+    max-width: 900px; margin: 3rem auto 0;
+    display: flex; flex-direction: column; gap: 0;
+  }
+  .process-step {
+    display: grid; grid-template-columns: 80px 1fr; gap: 1.5rem;
+    align-items: flex-start; padding: 1.5rem 0;
+    border-bottom: 1px solid rgba(82,183,136,0.15);
+    position: relative;
+  }
+  .process-step:last-child { border-bottom: none; }
+  .step-num {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--green-deep); color: var(--white);
+    font-family: 'Fraunces', serif; font-size: 1.4rem; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; position: relative; z-index: 1;
+  }
+  .process-step:not(:last-child) .step-num::after {
+    content: '';
+    position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+    width: 2px; height: calc(100% + 1.5rem);
+    background: linear-gradient(to bottom, var(--green-bright), transparent);
+  }
+  .step-content h3 {
+    font-family: 'Fraunces', serif; font-size: 1.15rem; font-weight: 700;
+    color: var(--text-dark); margin-bottom: .4rem;
+  }
+  .step-content p { color: var(--text-muted); font-size: .9rem; line-height: 1.6; }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: var(--white); }
+  .testi-grid {
+    max-width: 1100px; margin: 3rem auto 0;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;
+  }
+  .testi-card {
+    background: var(--off-white); border: 1px solid rgba(82,183,136,0.12);
+    border-radius: 18px; padding: 1.8rem; position: relative;
+  }
+  .testi-card::before {
+    content: '"';
+    font-family: 'Fraunces', serif; font-size: 5rem; font-weight: 900;
+    color: var(--green-light); line-height: 1;
+    position: absolute; top: 1rem; right: 1.5rem;
+  }
+  .testi-stars { color: var(--accent-yellow); font-size: 1rem; margin-bottom: 1rem; letter-spacing: 2px; }
+  .testi-text { color: var(--text-mid); font-size: .92rem; line-height: 1.7; margin-bottom: 1.2rem; }
+  .testi-author { display: flex; align-items: center; gap: .8rem; }
+  .testi-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--green-mid), var(--green-bright));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .testi-name { font-weight: 600; font-size: .9rem; color: var(--text-dark); }
+  .testi-role { font-size: .78rem; color: var(--text-muted); }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--off-white); }
+  .contact-grid {
+    max-width: 1100px; margin: 3rem auto 0;
+    display: grid; grid-template-columns: 1fr 1.4fr; gap: 4rem; align-items: start;
+  }
+  .contact-info h3 {
+    font-family: 'Fraunces', serif; font-size: 1.4rem; font-weight: 700;
+    color: var(--text-dark); margin-bottom: 1.5rem;
+  }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.3rem;
+  }
+  .contact-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--green-deep); display: flex; align-items: center;
+    justify-content: center; font-size: 18px; flex-shrink: 0;
+  }
+  .contact-item h4 { font-size: .85rem; font-weight: 600; color: var(--text-muted); margin-bottom: .2rem; }
+  .contact-item p, .contact-item a {
+    font-size: .92rem; color: var(--text-dark); text-decoration: none;
+    font-weight: 500;
+  }
+  .contact-item a:hover { color: var(--green-mid); }
+  .whatsapp-btn {
+    display: flex; align-items: center; gap: .6rem;
+    background: #25d366; color: white; border: none;
+    padding: .9rem 1.5rem; border-radius: 10px; font-size: .92rem;
+    font-weight: 600; cursor: pointer; margin-top: 1.5rem;
+    transition: all .25s; text-decoration: none;
+  }
+  .whatsapp-btn:hover { background: #1dbd5b; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,0.35); }
+  .contact-form {
+    background: var(--white); border: 1px solid rgba(82,183,136,0.15);
+    border-radius: 20px; padding: 2.5rem;
+  }
+  .contact-form h3 {
+    font-family: 'Fraunces', serif; font-size: 1.4rem; font-weight: 700;
+    color: var(--text-dark); margin-bottom: 1.5rem;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label { display: block; font-size: .82rem; font-weight: 600; color: var(--text-muted); margin-bottom: .4rem; letter-spacing: .3px; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: .8rem 1rem; border: 1.5px solid rgba(82,183,136,0.2);
+    border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: .9rem;
+    color: var(--text-dark); background: var(--off-white);
+    transition: border-color .2s, box-shadow .2s; outline: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--green-bright); box-shadow: 0 0 0 3px rgba(82,183,136,0.12);
+    background: var(--white);
+  }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+  .form-submit {
+    width: 100%; padding: 1rem; background: linear-gradient(135deg, var(--green-mid), var(--green-deep));
+    color: white; border: none; border-radius: 10px; font-size: .95rem;
+    font-weight: 600; cursor: pointer; transition: all .25s; font-family: 'DM Sans', sans-serif;
+  }
+  .form-submit:hover { box-shadow: 0 10px 30px var(--shadow-green); transform: translateY(-2px); }
+  .form-success {
+    display: none; text-align: center; padding: 2rem;
+    color: var(--green-mid);
+  }
+  .form-success .check { font-size: 3rem; margin-bottom: 1rem; }
+  .form-success h4 { font-family: 'Fraunces', serif; font-size: 1.3rem; margin-bottom: .5rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text-dark);
+    padding: 60px 5vw 30px;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 3rem;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding-bottom: 2.5rem;
+  }
+  .footer-brand .logo {
+    font-family: 'Fraunces', serif; font-size: 1.6rem; font-weight: 900;
+    color: var(--white); margin-bottom: .8rem;
+  }
+  .footer-brand .logo span { color: var(--green-bright); }
+  .footer-brand p { color: rgba(255,255,255,0.5); font-size: .88rem; line-height: 1.7; max-width: 280px; }
+  .footer-col h4 { font-size: .85rem; font-weight: 700; color: var(--white); letter-spacing: .5px; margin-bottom: 1rem; }
+  .footer-col a {
+    display: block; color: rgba(255,255,255,0.5); text-decoration: none;
+    font-size: .85rem; margin-bottom: .5rem; transition: color .2s; cursor: pointer;
+  }
+  .footer-col a:hover { color: var(--green-bright); }
+  .footer-bottom {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-bottom p { color: rgba(255,255,255,0.35); font-size: .82rem; }
+  .footer-social { display: flex; gap: .6rem; }
+  .social-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; cursor: pointer; transition: all .2s;
+    text-decoration: none;
+  }
+  .social-icon:hover { background: var(--green-mid); border-color: var(--green-mid); }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 9999;
+    background: var(--green-deep); color: var(--white);
+    padding: 1rem 1.5rem; border-radius: 12px;
+    box-shadow: 0 10px 40px var(--shadow-green);
+    font-size: .9rem; font-weight: 500;
+    transform: translateY(100px); opacity: 0;
+    transition: all .4s cubic-bezier(.34,1.56,.64,1);
+    display: flex; align-items: center; gap: .6rem;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-content { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-visual { order: -1; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 680px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    section { padding: 60px 5vw; }
+    .hero-stats { gap: 1.2rem; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 400px) {
+    .hero-h1 { font-size: 2rem; }
+  }
+
+  /* ── SCROLL ANIMATION ── */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: .1s; }
+  .reveal-delay-2 { transition-delay: .2s; }
+  .reveal-delay-3 { transition-delay: .3s; }
+  .reveal-delay-4 { transition-delay: .4s; }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="navbar">
+  <a class="nav-logo" href="#home">
+    <div class="nav-logo-icon">🌿</div>
+    <span class="nav-logo-text">Agro<span>vista</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a onclick="scrollTo('home')">Home</a></li>
+    <li><a onclick="scrollTo('about')">About</a></li>
+    <li><a onclick="scrollTo('services')">Services</a></li>
+    <li><a onclick="scrollTo('testimonials')">Results</a></li>
+    <li><a onclick="scrollTo('contact')" class="nav-cta">Get a Quote</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()" id="ham">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="scrollTo('home');toggleMenu()">Home</a>
+  <a onclick="scrollTo('about');toggleMenu()">About Us</a>
+  <a onclick="scrollTo('services');toggleMenu()">Services</a>
+  <a onclick="scrollTo('why');toggleMenu()">Why Choose Us</a>
+  <a onclick="scrollTo('testimonials');toggleMenu()">Success Stories</a>
+  <a onclick="scrollTo('contact');toggleMenu()">Contact Us</a>
+</div>
+
+<!-- ── HERO ── -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-badge">Pakistan's Protected Horticulture Experts</div>
+      <h1 class="hero-h1">
+        Modern Farming,<br>
+        <em>Exceptional</em> <span class="highlight">Harvests</span>
+      </h1>
+      <p class="hero-desc">
+        Agrovista delivers cutting-edge greenhouse and tunnel farming solutions tailored for Pakistan's climate — enabling year-round production, higher yields, and profitable agribusiness.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" onclick="scrollTo('contact')">Get a Free Quote</a>
+        <a class="btn-secondary" onclick="scrollTo('services')">Explore Services</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="num">150<span>+</span></div>
+          <div class="label">Projects Completed</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">98<span>%</span></div>
+          <div class="label">Client Satisfaction</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">8<span>+</span></div>
+          <div class="label">Years Experience</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-img-placeholder">🏡</div>
+        <div class="float-badge b1">
+          <div class="dot dot-green"></div>
+          Active Greenhouse Monitoring
+        </div>
+        <div class="float-badge b2">
+          <div class="dot dot-yellow"></div>
+          3× Higher Yield Achieved
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-img">🌱</div>
+      <div class="about-accent">
+        <div class="big-num">8+</div>
+        <div class="label">Years of<br>Excellence</div>
+      </div>
+    </div>
+    <div class="about-text reveal reveal-delay-1">
+      <div class="section-label">About Agrovista</div>
+      <h2 class="section-title">Transforming Agriculture<br><span>Across Pakistan</span></h2>
+      <div class="mission-box">
+        "Our mission is to empower Pakistani farmers with world-class protected cultivation technologies — making modern agriculture accessible, profitable, and sustainable."
+      </div>
+      <p style="color:var(--text-muted);font-size:.95rem;line-height:1.7;margin-bottom:1rem;">
+        Founded with a passion for agricultural innovation, Agrovista has grown into one of Pakistan's leading providers of greenhouse and tunnel farming systems. Headquartered in the Multan region, we serve small to medium-scale farmers and agribusiness investors nationwide.
+      </p>
+      <p style="color:var(--text-muted);font-size:.95rem;line-height:1.7;">
+        Our expert team combines deep agronomic knowledge with modern technology to design, install, and support protected horticultural systems that deliver real, measurable results.
+      </p>
+      <div class="about-features">
+        <div class="about-feature">
+          <div class="icon">🏆</div>
+          Industry-recognized expertise in protected horticulture
+        </div>
+        <div class="about-feature">
+          <div class="icon">🤝</div>
+          Partnerships with leading agri-technology suppliers
+        </div>
+        <div class="about-feature">
+          <div class="icon">📍</div>
+          Serving farmers across Punjab, Sindh & KPK
+        </div>
+        <div class="about-feature">
+          <div class="icon">📞</div>
+          Dedicated post-installation support & guidance
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section id="services">
+  <div class="center">
+    <div class="section-label reveal">What We Offer</div>
+    <h2 class="section-title reveal reveal-delay-1">Complete <span>Protected Farming</span> Solutions</h2>
+    <p class="section-sub reveal reveal-delay-2">From initial consultation to full installation and ongoing support — we handle every step of your protected cultivation journey.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">🏗️</div>
+      <h3>Greenhouse Design & Installation</h3>
+      <p>Custom-engineered greenhouse structures for vegetables, flowers, and specialty crops. We handle site assessment, structural design, covering, ventilation, and climate control systems.</p>
+      <span class="service-tag">Most Popular</span>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon">🌀</div>
+      <h3>Tunnel Farming Solutions</h3>
+      <p>Low-cost, high-efficiency polytunnel systems for year-round production. Ideal for small to medium farms looking to extend growing seasons and protect crops from harsh weather.</p>
+      <span class="service-tag">Best Value</span>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-icon">⚙️</div>
+      <h3>Greenhouse Management Services</h3>
+      <p>Ongoing operational support including irrigation setup, fertilization programs, pest management, climate monitoring, and crop scheduling to maximize your productivity.</p>
+      <span class="service-tag">Full Support</span>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon">📋</div>
+      <h3>Consultancy & Technical Support</h3>
+      <p>Expert agronomic consultancy for farm planning, crop selection, ROI analysis, and troubleshooting. Our specialists guide you from feasibility to profitable production.</p>
+      <span class="service-tag">Expert Advice</span>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-icon">💧</div>
+      <h3>Hydroponics & Advanced Systems</h3>
+      <p>Soil-less growing systems including NFT, drip, and deep water culture for maximum yield per square foot. Perfect for high-value crops like lettuce, herbs, and strawberries.</p>
+      <span class="service-tag">Innovation</span>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <div class="service-icon">🌾</div>
+      <h3>Irrigation & Climate Systems</h3>
+      <p>Precision drip irrigation, fogging systems, heating solutions, and automated climate control integrated with your greenhouse for optimal growing conditions year-round.</p>
+      <span class="service-tag">Smart Farming</span>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:2.5rem;" class="reveal">
+    <a class="btn-primary" onclick="scrollTo('contact')">Request a Free Consultation</a>
+  </div>
+</section>
+
+<!-- ── WHY US ── -->
+<section id="why">
+  <div class="center">
+    <div class="section-label reveal">Why Agrovista</div>
+    <h2 class="section-title reveal reveal-delay-1" style="color:var(--white);">The Agrovista <span style="color:var(--green-bright);">Advantage</span></h2>
+    <p class="section-sub reveal reveal-delay-2" style="color:rgba(250,253,247,0.6);">We don't just install structures — we build farming systems that deliver sustainable profit.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-num">01</div>
+      <h3>Proven Track Record</h3>
+      <p>150+ successful installations across Pakistan with documented yield improvements of 200–300% over conventional farming.</p>
+    </div>
+    <div class="why-card reveal reveal-delay-1">
+      <div class="why-num">02</div>
+      <h3>Pakistan-Specific Expertise</h3>
+      <p>Our designs account for Pakistan's diverse climate zones — from Punjab's heat to KPK's frost — ensuring optimal performance year-round.</p>
+    </div>
+    <div class="why-card reveal reveal-delay-2">
+      <div class="why-num">03</div>
+      <h3>End-to-End Service</h3>
+      <p>From feasibility study and financing guidance to installation, crop support, and market linkage — we're with you every step.</p>
+    </div>
+    <div class="why-card reveal reveal-delay-3">
+      <div class="why-num">04</div>
+      <h3>Quality Materials & Technology</h3>
+      <p>We use certified-grade galvanized structures, UV-stabilized polyfilm, and internationally sourced climate control equipment.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-num">05</div>
+      <h3>Affordable Financing Guidance</h3>
+      <p>We help clients navigate government subsidies, Kisaan Card programs, and agricultural bank loans to make investments accessible.</p>
+    </div>
+    <div class="why-card reveal reveal-delay-1">
+      <div class="why-num">06</div>
+      <h3>Ongoing Technical Support</h3>
+      <p>Post-installation agronomic advisory, pest & disease alerts, and 24/7 WhatsApp support keeps your operation running smoothly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROCESS ── -->
+<section id="process">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label reveal">How It Works</div>
+    <h2 class="section-title reveal reveal-delay-1">From Inquiry to <span>Harvest</span> — 5 Simple Steps</h2>
+    <div class="process-steps">
+      <div class="process-step reveal">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Free Consultation & Site Assessment</h3>
+          <p>Contact us via call, WhatsApp, or our inquiry form. Our specialist visits your farm, assesses soil, water, land size, and discusses your goals and budget.</p>
+        </div>
+      </div>
+      <div class="process-step reveal reveal-delay-1">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>Custom Design & Proposal</h3>
+          <p>We prepare a tailored greenhouse or tunnel design with full cost breakdown, expected ROI, crop recommendations, and project timeline — typically within 5 working days.</p>
+        </div>
+      </div>
+      <div class="process-step reveal reveal-delay-2">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>Installation & Setup</h3>
+          <p>Our skilled installation team constructs the structure, sets up irrigation, ventilation, and climate systems, and ensures everything is tested and operational.</p>
+        </div>
+      </div>
+      <div class="process-step reveal reveal-delay-3">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h3>Crop Training & First Season Support</h3>
+          <p>We train your team on planting techniques, nutrient management, pest control, and provide hands-on monitoring during your critical first production cycle.</p>
+        </div>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h3>Ongoing Advisory & Growth</h3>
+          <p>Enjoy continued access to our agronomic experts, seasonal crop planning, market linkage connections, and system upgrade recommendations as your business scales.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section id="testimonials">
+  <div class="center">
+    <div class="section-label reveal">Success Stories</div>
+    <h2 class="section-title reveal reveal-delay-1">Farmers Who <span>Transformed</span> Their Operations</h2>
+    <p class="section-sub reveal reveal-delay-2">Real results from real clients across Pakistan who chose protected cultivation with Agrovista.</p>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">Before Agrovista, I struggled with unpredictable harvests and low market prices. After installing a 2-kanal greenhouse for tomatoes, my income has tripled. The team handled everything from design to crop training — exceptional service.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👨‍🌾</div>
+        <div>
+          <div class="testi-name">Muhammad Aslam</div>
+          <div class="testi-role">Tomato Grower, Multan</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal reveal-delay-1">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">We invested in tunnel farming for off-season cucumbers and saw 280% yield improvement in the first crop. The Agrovista team's post-installation support is outstanding — they respond within hours via WhatsApp whenever we have issues.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👩‍🌾</div>
+        <div>
+          <div class="testi-name">Fatima Bibi</div>
+          <div class="testi-role">Vegetable Farmer, Lahore</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal reveal-delay-2">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">As an investor new to agriculture, I needed a reliable partner. Agrovista's consultancy service gave me a detailed ROI analysis, helped me secure a Kisaan Package loan, and supervised the entire flower greenhouse project. Excellent ROI achieved in Year 1.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👨‍💼</div>
+        <div>
+          <div class="testi-name">Tariq Mahmood</div>
+          <div class="testi-role">Agribusiness Investor, Faisalabad</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="center" style="margin-bottom:3rem;">
+    <div class="section-label reveal">Get In Touch</div>
+    <h2 class="section-title reveal reveal-delay-1">Ready to <span>Transform</span> Your Farm?</h2>
+    <p class="section-sub reveal reveal-delay-2">Share your details and our specialist will contact you within 24 hours with a customized plan.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <h3>Contact Information</h3>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <h4>Phone</h4>
+          <a href="tel:+923001234567">+92 300 123 4567</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📧</div>
+        <div>
+          <h4>Email</h4>
+          <a href="mailto:info@agrovista.pk">info@agrovista.pk</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <h4>Office Location</h4>
+          <p>Agricultural Zone, Multan, Punjab, Pakistan</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <h4>Business Hours</h4>
+          <p>Mon–Sat: 9:00 AM – 6:00 PM</p>
+        </div>
+      </div>
+      <a href="https://wa.me/923001234567?text=Hello!%20I%27m%20interested%20in%20Agrovista%27s%20greenhouse%20services." class="whatsapp-btn" target="_blank">
+        <span>💬</span> Chat on WhatsApp
+      </a>
+    </div>
+    <div class="contact-form reveal reveal-delay-1">
+      <h3>Request a Free Quote</h3>
+      <div id="contactFormWrap">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" id="fname" placeholder="Your full name">
+          </div>
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" id="fphone" placeholder="+92 300 000 0000">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Location / City *</label>
+            <input type="text" id="fcity" placeholder="e.g. Multan, Punjab">
+          </div>
+          <div class="form-group">
+            <label>Land Size (Kanals)</label>
+            <input type="number" id="fland" placeholder="e.g. 4">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Service Required *</label>
+          <select id="fservice">
+            <option value="">— Select a service —</option>
+            <option>Greenhouse Design & Installation</option>
+            <option>Tunnel Farming Solution</option>
+            <option>Greenhouse Management</option>
+            <option>Consultancy & Technical Support</option>
+            <option>Hydroponics System</option>
+            <option>Irrigation & Climate Setup</option>
+            <option>Not Sure — Need Consultation</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tell Us About Your Project</label>
+          <textarea id="fmessage" placeholder="What crops do you plan to grow? Any specific requirements or questions?"></textarea>
+        </div>
+        <button class="form-submit" onclick="submitForm()">Send My Inquiry →</button>
+      </div>
+      <div class="form-success" id="formSuccess">
+        <div class="check">✅</div>
+        <h4>Inquiry Received!</h4>
+        <p style="color:var(--text-muted);font-size:.9rem;margin-top:.5rem;">Thank you! Our specialist will contact you within 24 hours to discuss your project.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">Agro<span>vista</span></div>
+      <p>Guiding farmers toward success through modern protected cultivation technologies. Empowering Pakistani agriculture, one greenhouse at a time.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a onclick="scrollTo('services')">Greenhouse Installation</a>
+      <a onclick="scrollTo('services')">Tunnel Farming</a>
+      <a onclick="scrollTo('services')">Greenhouse Management</a>
+      <a onclick="scrollTo('services')">Consultancy</a>
+      <a onclick="scrollTo('services')">Hydroponics</a>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a onclick="scrollTo('home')">Home</a>
+      <a onclick="scrollTo('about')">About Us</a>
+      <a onclick="scrollTo('why')">Why Choose Us</a>
+      <a onclick="scrollTo('testimonials')">Success Stories</a>
+      <a onclick="scrollTo('contact')">Contact Us</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Agrovista. All rights reserved. | Multan, Pakistan</p>
+    <div class="footer-social">
+      <a class="social-icon" href="#" aria-label="Facebook">📘</a>
+      <a class="social-icon" href="#" aria-label="Instagram">📷</a>
+      <a class="social-icon" href="https://wa.me/923001234567" target="_blank" aria-label="WhatsApp">💬</a>
+      <a class="social-icon" href="#" aria-label="YouTube">▶️</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ── TOAST ── -->
+<div class="toast" id="toast">✅ Thank you! We'll contact you within 24 hours.</div>
+
+<script>
+  // Smooth scroll
+  function scrollTo(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Mobile menu
+  let menuOpen = false;
+  function toggleMenu() {
+    menuOpen = !menuOpen;
+    document.getElementById('mobileMenu').classList.toggle('open', menuOpen);
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  // Form submission
+  function submitForm() {
+    const name = document.getElementById('fname').value.trim();
+    const phone = document.getElementById('fphone').value.trim();
+    const city = document.getElementById('fcity').value.trim();
+    const service = document.getElementById('fservice').value;
+
+    if (!name || !phone || !city || !service) {
+      showToast('⚠️ Please fill in all required fields.');
+      return;
+    }
+    if (phone.length < 10) {
+      showToast('⚠️ Please enter a valid phone number.');
+      return;
+    }
+
+    // Show success state
+    document.getElementById('contactFormWrap').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+    showToast('✅ Inquiry sent! We\'ll call you within 24 hours.');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 4000);
+  }
+</script>
+</body>
+</html>
